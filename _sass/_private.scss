@@ -1,21 +1,12 @@
 /* Invite-only section (/secret-life/) */
-.secret-life { padding-bottom: 72px; }
+.secret-life { padding-bottom: 24px; }
 
-.ic-lock {
-  max-width: 460px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 22px 22px 18px;
-  font-family: var(--font-sans);
-}
+.ic-lock { max-width: 460px; }
 .ic-lock label {
+  @extend %label;
   display: block;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: var(--muted);
-  margin-bottom: 8px;
+  color: var(--faint);
+  margin-bottom: 10px;
 }
 .ic-row { display: flex; gap: 10px; }
 .ic-row input {
@@ -26,41 +17,38 @@
   letter-spacing: 0.06em;
   padding: 9px 12px;
   color: var(--ink);
-  background: var(--bg);
+  background: none;
   border: 1px solid var(--line);
-  border-radius: 4px;
+  border-radius: 0;
 }
-.ic-row input:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+.ic-row input:focus { outline: 1px solid var(--ink); outline-offset: 0; border-color: var(--ink); }
 .ic-row .btn { flex: none; }
 .ic-row .btn:disabled { opacity: 0.6; cursor: progress; }
-.ic-status { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
+.ic-status { margin: 14px 0 0; font-size: 15px; color: var(--muted); }
 .ic-status.is-error { color: var(--danger); }
-.ic-note { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+.ic-note { margin: 16px 0 0; font-size: 14px; color: var(--muted); }
 
 .ic-bar {
+  @extend %label;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 4px;
-  font-family: var(--font-sans);
-  font-size: 14px;
+  margin-bottom: 32px;
 }
-.ic-bar a { color: var(--muted); text-decoration: none; }
-.ic-bar a:hover { color: var(--accent); }
+.ic-bar a:hover { color: var(--faint); }
 .ic-bar .btn { margin-left: auto; }
 .ic-empty { color: var(--muted); }
 
-.ic-article-head { padding: 20px 0 8px; border-bottom: 1px solid var(--line); margin-bottom: 24px; }
+.ic-article-head { padding: 8px 0 28px; border-bottom: 1px solid var(--line); margin-bottom: 24px; }
 .ic-article-head h2 {
-  margin: 0 0 6px;
-  font-size: clamp(26px, 3.4vw, 34px);
-  line-height: 1.25;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  margin: 0 0 12px;
+  font-size: clamp(28px, 4.6vw, 38px);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
 }
-.ic-subtitle { margin: 0 0 8px; color: var(--muted); font-size: 18px; }
-.ic-meta { margin: 0 0 12px; color: var(--muted); font-family: var(--font-sans); font-size: 13px; }
+.ic-subtitle { margin: 0 0 12px; color: var(--muted); font-size: 19px; }
+.ic-meta { margin: 0; color: var(--faint); font-size: 14px; letter-spacing: 0.02em; }
 
 @media (max-width: 520px) {
   .ic-row { flex-direction: column; }

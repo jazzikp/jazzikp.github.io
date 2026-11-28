@@ -3,50 +3,43 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: 20px;
-  padding: 8px 0 72px;
-  max-width: 560px;
-}
-.consult-card, .hello-card {
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  padding: 24px;
-  background: var(--surface);
+  padding: 0 0 24px;
+  max-width: 600px;
 }
 .consult-card h2, .hello-card h2 {
-  font-size: 24px;
-  margin: 0 0 10px;
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  margin: 0 0 16px;
 }
-.consult-card p, .hello-card p { color: var(--muted); }
+.consult-card p a, .hello-card p a { text-decoration: underline; }
 .consult-meta {
   list-style: none;
   padding: 0;
-  margin: 16px 0 20px;
+  margin: 28px 0 32px;
+  border-bottom: 1px solid var(--line);
 }
-.consult-meta li { padding: 8px 0; border-top: 1px solid var(--line); font-size: 16px; }
+.consult-meta li { padding: 12px 0; border-top: 1px solid var(--line); font-size: 16px; }
 .consult-meta strong {
-  color: var(--accent);
-  margin-right: 8px;
-  font-size: 12px;
-  letter-spacing: 0.04em;
-  font-family: var(--font-sans);
-  text-transform: uppercase;
+  @extend %label;
+  display: inline-block;
+  min-width: 120px;
+  color: var(--faint);
+  font-size: 11px;
 }
 .consult-form { display: grid; gap: 12px; }
-.consult-form label { display: grid; gap: 6px; font-size: 13px; color: var(--muted); font-family: var(--font-sans); }
+.consult-form label { @extend %label; display: grid; gap: 8px; color: var(--faint); }
 .consult-form input, .consult-form textarea {
   width: 100%;
-  background: var(--bg);
+  background: none;
   color: var(--ink);
   border: 1px solid var(--line);
-  border-radius: 4px;
+  border-radius: 0;
   padding: 10px 12px;
-  font: inherit;
 }
-.fine { font-size: 13px; font-family: var(--font-sans); }
+.fine { font-size: 14px; color: var(--muted); }
 .tally-frame {
   width: 100%;
   min-height: 420px;
   border: 0;
-  border-radius: 4px;
-  background: var(--surface);
 }

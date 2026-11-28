@@ -1,96 +1,83 @@
 /* Nav */
+// Scrolls away with the page: no bar, no rule, just the wordmark and links.
 .site-nav {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 40;
-  background: var(--nav-bg);
-  border-bottom: 1px solid var(--line);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
 }
 .site-nav .wrap {
+  width: min(var(--page), calc(100% - 2 * var(--gutter)));
   display: flex;
   align-items: center;
-  height: 58px;
-  gap: 12px;
+  height: 72px;
+  gap: 16px;
 }
 .nav-tools {
   display: flex;
   align-items: center;
   gap: 8px;
 }
-/* Same row as Menu on mobile: no extra margin, shared line-height, flex
-   centering. The old two-tab .lang-tabs wrapper had a 14px bottom margin
-   that shifted the control up relative to Menu. */
-.lang-toggle {
-  display: inline-flex;
+.lang-toggle,
+.nav-toggle {
+  @extend %label;
   align-items: center;
   justify-content: center;
   background: none;
   border: 1px solid var(--ink);
+  border-radius: 0;
   color: var(--ink);
-  border-radius: 3px;
-  padding: 4px 10px;
   margin: 0;
+  padding: 6px 9px;
   line-height: 1.2;
   cursor: pointer;
-  font-family: var(--font-sans);
 }
-.nav-tools .nav-toggle {
-  margin: 0;
-  line-height: 1.2;
-}
+.lang-toggle { display: inline-flex; letter-spacing: 0.04em; }
+.nav-toggle { display: none; }
+.lang-toggle:hover,
+.nav-toggle:hover { background: var(--ink); color: var(--bg); }
 .brand-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
   margin-right: auto;
 }
 .brand {
+  @extend %label;
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-right: 0;
+  gap: 12px;
   text-decoration: none;
   color: var(--ink);
-  font-family: var(--font-sans);
-  font-weight: 600;
-  font-size: 15px;
+  font-size: 14px;
+  letter-spacing: 0.16em;
+  text-transform: lowercase;
 }
 .brand img {
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   object-fit: cover;
 }
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 24px;
   list-style: none;
   margin: 0;
   padding: 0;
-  font-family: var(--font-sans);
 }
 .nav-links a {
+  @extend %label;
   text-decoration: none;
-  color: var(--muted);
-  font-size: 14px;
+  color: var(--ink);
 }
 .nav-links a:hover,
-.nav-links a.is-active { color: var(--ink); }
-.nav-toggle {
-  display: none;
-  background: none;
-  border: 1px solid var(--line);
-  color: var(--ink);
-  border-radius: 6px;
-  padding: 6px 10px;
-  font-family: var(--font-sans);
+.nav-links a.is-active {
+  text-decoration: underline;
+  text-underline-offset: 6px;
 }
 .theme-toggle {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   border: 0;
   background: none;
   color: var(--ink);
@@ -101,16 +88,12 @@
   padding: 0;
   flex: none;
 }
-.theme-toggle:hover { color: var(--accent); }
-.theme-toggle:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
+.theme-toggle:hover { color: var(--faint); }
 .theme-icon {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   display: none;
+  stroke-width: 1.5;
 }
 html:not([data-theme="dark"]) .theme-icon-moon { display: block; }
 html[data-theme="dark"] .theme-icon-sun { display: block; }
-

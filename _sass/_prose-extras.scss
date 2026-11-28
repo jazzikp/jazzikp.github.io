@@ -1,15 +1,20 @@
 .prose table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.92em;
-  margin: 1.2em 0;
+  font-size: 0.9em;
+  margin: 1.6em 0;
 }
 .prose th, .prose td {
   border-bottom: 1px solid var(--line);
-  padding: 6px 8px;
+  padding: 8px 10px 8px 0;
   text-align: left;
 }
-.prose th { font-family: var(--font-sans); font-size: 12px; color: var(--muted); }
+.prose th {
+  @extend %label;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--faint);
+}
 
 // MathJax lays a display equation out at its natural width, which on a phone
 // is often wider than the column and drags the whole page sideways. Scroll it
@@ -33,5 +38,4 @@
   padding: 12px 0;
   border-top: 1px solid var(--line);
 }
-.timeline b { color: var(--accent); font-weight: 600; }
-
+.timeline b { font-weight: 500; }

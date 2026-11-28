@@ -1,24 +1,29 @@
 /* Buttons */
+// A hairline box around an underlined label. Links and the hero actions lead
+// somewhere, so they carry an arrow; form buttons do not.
 .btn {
+  @extend %label;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  border-radius: 4px;
-  padding: 8px 14px;
-  text-decoration: none;
-  border: 1px solid var(--line);
-  font-weight: 600;
-  font-size: 14px;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  padding: 10px 12px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
   cursor: pointer;
   background: none;
   color: var(--ink);
-  font-family: var(--font-sans);
 }
+a.btn,
+.actions .btn { @include arrow; }
+.btn:hover,
 .btn.primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-ink);
+  background: var(--ink);
+  color: var(--bg);
 }
-.btn.ghost:hover { border-color: var(--ink); }
-
+.btn.primary { text-decoration: none; }
+.btn.primary:hover {
+  background: none;
+  color: var(--ink);
+}

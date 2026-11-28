@@ -1,103 +1,75 @@
 /* About */
 .about-grid {
   display: grid;
-  grid-template-columns: 220px 1fr;
-  gap: 36px;
-  padding: 12px 0 8px;
+  grid-template-columns: 200px 1fr;
+  gap: 40px;
+  padding: 0 0 8px;
 }
-.about-photo {
-  border-radius: 4px;
-  border: 1px solid var(--line);
-}
-.career-wrap { padding-bottom: 72px; }
+.about-photo { border-radius: 2px; }
+.about-grid .prose > div > p:first-child { margin-top: 0; }
+.career-wrap { padding-bottom: 24px; }
 .career-title {
-  font-size: 22px;
-  margin: 24px 0 20px;
+  @extend %label;
+  font-size: 15px;
+  letter-spacing: 0.15em;
+  color: var(--faint);
+  margin: 40px 0 36px;
 }
 .career {
   list-style: none;
   margin: 0;
   padding: 0;
-  position: relative;
-}
-.career::before {
-  content: "";
-  position: absolute;
-  left: 72px;
-  top: 8px;
-  bottom: 16px;
-  width: 1px;
-  background: var(--line);
 }
 .career-item {
   display: grid;
   grid-template-columns: 64px 1fr;
   gap: 28px;
-  padding: 0 0 26px;
-  position: relative;
-}
-.career-item::before {
-  content: "";
-  position: absolute;
-  left: 68px;
-  top: 8px;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--bg);
-  border: 2px solid var(--accent);
+  padding: 0 0 32px;
 }
 .career-item time {
-  color: var(--accent);
-  font-size: 13px;
-  font-family: var(--font-sans);
-  font-weight: 600;
-  padding-top: 2px;
+  @extend %label;
+  color: var(--faint);
+  padding-top: 7px;
 }
 .career-item h3 {
-  margin: 0 0 4px;
-  font-size: 20px;
-  font-weight: 600;
+  margin: 0 0 8px;
+  font-size: 21px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
 }
 .career-item h3 span {
+  @extend %label;
   display: block;
-  margin-top: 3px;
-  font-family: var(--font-sans);
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--muted);
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--faint);
 }
 .career-item p {
   margin: 0;
   color: var(--muted);
   font-size: 16px;
+  line-height: 1.6;
 }
 .chips {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   list-style: none;
-  padding: 4px 0 0;
+  padding: 12px 0 0;
   margin: 0;
-  font-family: var(--font-sans);
 }
-.chips li {
+.chips li,
+.wip-badge {
+  @extend %label;
+  font-size: 11px;
+  letter-spacing: 0.08em;
   border: 1px solid var(--line);
-  border-radius: 3px;
-  padding: 4px 10px;
-  font-size: 13px;
+  padding: 5px 9px;
   color: var(--muted);
 }
 .wip-badge {
   display: inline-block;
-  margin-left: 6px;
-  padding: 1px 7px;
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  font-family: var(--font-sans);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  color: var(--accent);
+  margin-left: 8px;
+  padding: 3px 7px;
   vertical-align: middle;
 }
