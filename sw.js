@@ -34,9 +34,9 @@ const PRECACHE = [
   OFFLINE,
   "/",
   "/js/site.js?v={{ site.asset_version }}",
-  "/fonts/source-serif-4-400-latin.woff2",
-  "/fonts/source-serif-4-600-latin.woff2",
-  "/fonts/source-sans-3-600-latin.woff2",
+  "/fonts/inter-300-latin.woff2",
+  "/fonts/inter-500-latin.woff2",
+  "/fonts/geist-mono-400-latin.woff2",
   "/img/avatar-128.webp",
   "/img/favicon-32.png",
 ];

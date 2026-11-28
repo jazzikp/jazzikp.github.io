@@ -86,7 +86,7 @@ describe("browser", () => {
 
     await page.click(".theme-toggle");
     assert.equal(await page.getAttribute("html", "data-theme"), "dark");
-    assert.equal(await page.getAttribute('meta[name="theme-color"]', "content"), "#282c34");
+    assert.equal(await page.getAttribute('meta[name="theme-color"]', "content"), "#1c1b1a");
     assert.equal(await page.getAttribute(".theme-toggle", "aria-checked"), "true");
 
     // Survives navigation.
@@ -99,7 +99,7 @@ describe("browser", () => {
     // If the inline bootstrap ran late the page would flash white.
     const { context, page } = await open("/", { theme: "dark" });
     const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-    assert.equal(bg, "rgb(40, 44, 52)");
+    assert.equal(bg, "rgb(28, 27, 26)");
     await context.close();
   });
 
@@ -167,7 +167,8 @@ describe("browser", () => {
     const shown = await page.locator(".post-card:not([hidden])").count();
     const total = await page.locator(".post-card").count();
     assert.ok(shown > 0 && shown < total, `deep link matched ${shown}/${total}`);
-    assert.equal(await page.locator("#tag-filters .tag.is-on").innerText(), "CS224n");
+    // textContent, not innerText: the chips are uppercased by CSS.
+    assert.equal(await page.locator("#tag-filters .tag.is-on").textContent(), "CS224n");
     await context.close();
   });
 
@@ -205,7 +206,7 @@ describe("browser", () => {
 
       await page.locator(".code-copy").first().click();
       await page.waitForTimeout(200);
-      assert.match(await page.locator(".code-copy").first().innerText(), /Copied/);
+      assert.match(await page.locator(".code-copy").first().textContent(), /Copied/);
       const clipboard = await page.evaluate(() => navigator.clipboard.readText());
       assert.ok(clipboard.length > 0, `${path} left the clipboard empty`);
       await context.close();
@@ -320,7 +321,7 @@ describe("browser", () => {
     assert.ok(res, "offline navigation failed outright");
     assert.match(await page.title(), /J'Log/, "offline page did not render");
     const styled = await page.evaluate(
-      () => getComputedStyle(document.body).fontFamily.includes("Source Serif")
+      () => getComputedStyle(document.body).fontFamily.includes("Inter")
     );
     assert.ok(styled, "offline page rendered without its stylesheet");
 

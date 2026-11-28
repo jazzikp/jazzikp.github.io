@@ -22,54 +22,39 @@ const UA =
   "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
 
 // Only the faces the stylesheet actually asks for:
-//   serif  — body copy and headings, plus italic for .motto and <em> in prose
-//   sans   — nav, buttons, captions (no italic anywhere)
-//   mono   — code blocks and eyebrows (single weight)
+//   sans   — body copy and headings in a light cut, italic for .motto and
+//            <em> in prose, medium for <strong> and small headings
+//   mono   — nav, labels, buttons and code (single weight)
 //
 // These are pinned to single weights on purpose. Asking Google for a weight
-// *range* returns the variable font, and Source Serif 4's variable file is
-// 119 KB against 20 KB for one static cut — six times the bytes to render the
-// same two weights this design uses.
+// *range* returns the variable font, which is several times the bytes of the
+// static cuts this design uses.
 const FACES = [
   {
-    file: "source-serif-4-400",
-    query: "Source+Serif+4:wght@400",
-    family: "Source Serif 4",
+    file: "inter-300",
+    query: "Inter:wght@300",
+    family: "Inter",
     style: "normal",
-    weight: "400",
+    weight: "300",
   },
   {
-    file: "source-serif-4-600",
-    query: "Source+Serif+4:wght@600",
-    family: "Source Serif 4",
-    style: "normal",
-    weight: "600",
-  },
-  {
-    file: "source-serif-4-400-italic",
-    query: "Source+Serif+4:ital,wght@1,400",
-    family: "Source Serif 4",
+    file: "inter-300-italic",
+    query: "Inter:ital,wght@1,300",
+    family: "Inter",
     style: "italic",
-    weight: "400",
+    weight: "300",
   },
   {
-    file: "source-sans-3-400",
-    query: "Source+Sans+3:wght@400",
-    family: "Source Sans 3",
+    file: "inter-500",
+    query: "Inter:wght@500",
+    family: "Inter",
     style: "normal",
-    weight: "400",
+    weight: "500",
   },
   {
-    file: "source-sans-3-600",
-    query: "Source+Sans+3:wght@600",
-    family: "Source Sans 3",
-    style: "normal",
-    weight: "600",
-  },
-  {
-    file: "ibm-plex-mono-400",
-    query: "IBM+Plex+Mono:wght@400",
-    family: "IBM Plex Mono",
+    file: "geist-mono-400",
+    query: "Geist+Mono:wght@400",
+    family: "Geist Mono",
     style: "normal",
     weight: "400",
   },

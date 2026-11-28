@@ -136,7 +136,7 @@ npm run fonts     # rewrites _sass/_fonts.scss and downloads the woff2 files
 ```
 
 Request single weights, not weight *ranges* — a range makes Google return the
-variable font, which for Source Serif 4 is 119 KB against 20 KB for one cut.
+variable font, which is several times the size of one static cut.
 
 **Images.** `img/src/` holds full-resolution originals and is excluded from the
 build. Everything the site actually serves is derived from them:
